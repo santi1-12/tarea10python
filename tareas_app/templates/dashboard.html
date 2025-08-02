@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+</head>
+<body>
+  <h2>Bienvenido, {{ user.username }}</h2>
+  <p><a href="{% url 'logout' %}">Cerrar sesión</a></p>
+
+  <h3>Mis tareas:</h3>
+  <ul>
+    {% for tarea in tareas %}
+      <li>{{ tarea.titulo }} - {% if tarea.completada %}✅{% else %}❌{% endif %}</li>
+    {% empty %}
+      <li>No hay tareas.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
