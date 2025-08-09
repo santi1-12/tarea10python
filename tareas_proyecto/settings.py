@@ -38,11 +38,11 @@ ROOT_URLCONF = 'tareas_proyecto.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],  # Puedes usar una carpeta global luego si lo deseas
-        'APP_DIRS': True,
+        'DIRS': [],  # Puedes añadir aquí rutas globales si quieres
+        'APP_DIRS': True,  # Esto permite que Django busque dentro de 'templates' de cada app
         'OPTIONS': {
             'context_processors': [
-                'django.template.context_processors.debug',
+                # Procesadores comunes, deben estar
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
@@ -50,6 +50,7 @@ TEMPLATES = [
         },
     },
 ]
+
 
 # --- WSGI ---
 WSGI_APPLICATION = 'tareas_proyecto.wsgi.application'

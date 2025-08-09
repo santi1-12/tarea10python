@@ -1,27 +1,167 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Iniciar sesión</title>
+  <style>
+    /* Fondo degradado con animación suave */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #002fff, #ff0000);
+      animation: backgroundShift 15s ease infinite;
+      color: #b80000;
+    }
+    @keyframes backgroundShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .login-container {
+      background: white;
+      padding: 2.5rem 3rem;
+      border-radius: 12px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      width: 350px;
+      max-width: 90vw;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+    .login-container:hover {
+      transform: translateY(-5px);
+    }
+
+    .logo {
+      font-weight: 900;
+      font-size: 2rem;
+      color: #4a4a4a;
+      margin-bottom: 1.5rem;
+      user-select: none;
+    }
+
+    h2 {
+      margin-bottom: 2rem;
+      font-weight: 700;
+      font-size: 1.9rem;
+      color: #4a4a4a;
+      letter-spacing: 1px;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 0.65rem 1rem;
+      margin-bottom: 1.4rem;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      box-sizing: border-box;
+    }
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 8px rgba(102,126,234,0.5);
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 0.75rem;
+      background-color: #667eea;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-weight: 700;
+      font-size: 1.15rem;
+      cursor: pointer;
+      box-shadow: 0 6px 12px rgba(102,126,234,0.5);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    button:hover {
+      background-color: #5a67d8;
+      box-shadow: 0 8px 16px rgba(90,103,216,0.7);
+    }
+
+    .error-message {
+      background-color: #ffe3e3;
+      color: #cc0000;
+      border-radius: 6px;
+      padding: 0.8rem 1rem;
+      margin-bottom: 1.5rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 0 2px 6px rgba(204,0,0,0.2);
+    }
+
+    footer {
+      position: fixed;
+      bottom: 12px;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.7);
+      user-select: none;
+      width: 100%;
+      text-align: center;
+      font-family: monospace;
+    }
+  </style>
 </head>
 <body>
-  <h2>Iniciar sesión</h2>
+  <div class="login-container" role="main" aria-label="Formulario de inicio de sesión">
+    <div class="logo">TuLogo</div>
+    <h2>Iniciar sesión</h2>
 
-  <form method="post">
-    {% csrf_token %}
-    <label for="username">Usuario:</label>
-    <input type="text" name="username" required><br>
+    {% if messages %}
+      {% for message in messages %}
+        <div class="error-message" role="alert">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
 
-    <label for="password">Contraseña:</label>
-    <input type="password" name="password" required><br>
+    <form method="post">
+      {% csrf_token %}
+      
+      <label for="username">Usuario</label>
+      <input
+        type="text"
+        id="username"
+        name="username"
+        placeholder="Tu usuario"
+        required
+        autocomplete="username"
+        autofocus
+        aria-required="true"
+      />
 
-    <button type="submit">Ingresar</button>
-  </form>
+      <label for="password">Contraseña</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        placeholder="Tu contraseña"
+        required
+        autocomplete="current-password"
+        aria-required="true"
+      />
 
-  {% if error %}
-    <p style="color: red;">{{ error }}</p>
-  {% endif %}
+      <button type="submit" aria-label="Ingresar al sistema">Ingresar</button>
+    </form>
+  </div>
+
+  <footer>© 2025 Tu Empresa</footer>
 </body>
 </html>
-
-
